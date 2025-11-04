@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Installation - DhruvaCore</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .installation-booking {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #ffcfe3, #ffc0d9, #ffcfe3);
+            margin-top: 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(169, 50, 93, 0.9), rgba(199, 80, 123, 0.9));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(169, 50, 93, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header p {
+            position: relative;
+            z-index: 1;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .booking-form-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .form-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .form-section {
+            background: linear-gradient(135deg, rgba(255, 250, 253, 0.95), rgba(255, 246, 250, 0.95));
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(169, 50, 93, 0.15);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .form-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(169, 50, 93, 0.25);
+            background: linear-gradient(135deg, rgba(255, 252, 254, 0.98), rgba(255, 248, 251, 0.98));
+        }
+
+        .form-section h3 {
+            color: rgba(169, 50, 93, 0.9);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(169, 50, 93, 0.2);
+        }
+
+        .installation-terms {
+            background: linear-gradient(135deg, rgba(255, 250, 253, 0.95), rgba(255, 246, 250, 0.95));
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(169, 50, 93, 0.15);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            margin: 30px 0;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .installation-terms h3 {
+            color: rgba(169, 50, 93, 0.9);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(169, 50, 93, 0.2);
+        }
+
+        .terms-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .terms-content ul li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #2c3e50;
+        }
+
+        .terms-content ul li::before {
+            content: '✓';
+            color: rgba(169, 50, 93, 0.9);
+            font-weight: bold;
+        }
+
+        .submit-button {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(169, 50, 93, 0.9), rgba(199, 80, 123, 0.9));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(169, 50, 93, 0.2);
+        }
+
+        .submit-button:hover {
+            background: linear-gradient(135deg, rgba(199, 80, 123, 0.9), rgba(169, 50, 93, 0.9));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(169, 50, 93, 0.3);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: rgba(169, 50, 93, 0.5);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(169, 50, 93, 0.1);
+        }
+
+        .checkbox-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+            color: #2c3e50;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .form-sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="WhatsApp Image 2025-10-27 at 3.06.07 PM.jpeg" alt="DhruvaCore Logo" class="logo-img">
+                <span class="logo-text">DhruvaCore</span>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#services">Warranty & Service</a></li>
+                <li><button class="login-btn" id="loginBtn">Login</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Installation Booking Section -->
+    <section class="installation-booking">
+        <div class="container">
+            <div class="section-header">
+                <h1>Book Professional Installation</h1>
+                <p class="section-description">Schedule an expert technician for your system installation</p>
+            </div>
+
+            <div class="booking-form-container">
+                <form id="installationBookingForm" class="booking-form">
+                    <div class="form-sections">
+                        <!-- Order Details -->
+                        <div class="form-section">
+                            <h3>Order Information</h3>
+                            <div class="form-group">
+                                <label>Order Number</label>
+                                <input type="text" id="orderNumber" required readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Product Model</label>
+                                <input type="text" id="productModel" required readonly>
+                            </div>
+                        </div>
+
+                        <!-- Installation Preferences -->
+                        <div class="form-section">
+                            <h3>Installation Details</h3>
+                            <div class="form-group">
+                                <label>Preferred Date</label>
+                                <input type="date" id="installDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Preferred Time Slot</label>
+                                <select id="timeSlot" required>
+                                    <option value="">Select Time Slot</option>
+                                    <option value="morning">Morning (9 AM - 12 PM)</option>
+                                    <option value="afternoon">Afternoon (1 PM - 4 PM)</option>
+                                    <option value="evening">Evening (4 PM - 7 PM)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Installation Location Type</label>
+                                <select id="locationType" required>
+                                    <option value="">Select Location Type</option>
+                                    <option value="residential">Residential</option>
+                                    <option value="commercial">Commercial</option>
+                                    <option value="industrial">Industrial</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Special Requirements</label>
+                                <textarea id="requirements" placeholder="Any special instructions or requirements..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Contact Information -->
+                        <div class="form-section">
+                            <h3>Contact Information</h3>
+                            <div class="form-group">
+                                <label>Contact Name</label>
+                                <input type="text" id="contactName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Alternate Phone (Optional)</label>
+                                <input type="tel" id="altPhone">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="email" required>
+                            </div>
+                        </div>
+
+                        <!-- Installation Address -->
+                        <div class="form-section">
+                            <h3>Installation Address</h3>
+                            <div class="form-group">
+                                <label>Street Address</label>
+                                <input type="text" id="street" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Apartment/Suite/Unit</label>
+                                <input type="text" id="unit">
+                            </div>
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label>State/Province</label>
+                                <input type="text" id="state" required>
+                            </div>
+                            <div class="form-group">
+                                <label>ZIP/Postal Code</label>
+                                <input type="text" id="zip" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="installation-terms">
+                        <h3>Installation Terms</h3>
+                        <div class="terms-content">
+                            <ul>
+                                <li>Standard installation fee: $99</li>
+                                <li>Additional charges may apply for complex installations</li>
+                                <li>Technician will contact you to confirm appointment</li>
+                                <li>Rescheduling must be done 24 hours in advance</li>
+                                <li>Please ensure access to installation area</li>
+                            </ul>
+                        </div>
+                        <div class="form-group">
+                            <div class="checkbox-container">
+                                <input type="checkbox" id="termsCheckbox" required>
+                                <label for="termsCheckbox">I agree to the installation terms and conditions</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-button">Book Installation</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>DhruvaCore</h3>
+                    <p>Innovating for a safer tomorrow</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DhruvaCore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="installation-booking.js"></script>
+</body>
+</html>

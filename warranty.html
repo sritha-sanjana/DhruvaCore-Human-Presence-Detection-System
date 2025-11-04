@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warranty Verification & Claims - DhruvaCore</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="WhatsApp Image 2025-10-27 at 3.06.07 PM.jpeg" alt="DhruvaCore Logo" class="logo-img">
+                <span class="logo-text">DhruvaCore</span>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="index.html#contact">Order Now</a></li>
+                <li><button class="login-btn" id="loginBtn">Login</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Warranty Header Section -->
+    <section class="warranty-header">
+        <div class="container">
+            <h1>Warranty Services</h1>
+            <p>Verify your product warranty and submit claims</p>
+        </div>
+    </section>
+
+    <!-- Warranty Verification Section -->
+    <section class="warranty-portal">
+        <div class="container">
+            <div class="warranty-sections">
+                <!-- Warranty Verification -->
+                <div class="warranty-section-card">
+                    <h2>Check Warranty Status</h2>
+                    <form id="warrantyCheck" class="warranty-form">
+                        <div class="form-group">
+                            <label>Product ID</label>
+                            <input type="text" id="productId" placeholder="Enter your Product ID" required>
+                            <small>Find your Product ID on the device or purchase receipt</small>
+                        </div>
+                        <button type="submit" class="verify-btn">
+                            <i class="fas fa-search"></i> Verify Warranty
+                        </button>
+                    </form>
+                    <div id="warrantyStatus" class="warranty-status"></div>
+                </div>
+
+                <!-- Warranty Claim -->
+                <div class="warranty-section-card">
+                    <h2>Submit Warranty Claim</h2>
+                    <form id="warrantyClaim" class="warranty-form">
+                        <div class="form-group">
+                            <label>Product ID</label>
+                            <input type="text" id="claimProductId" placeholder="Enter Product ID" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Claim Type</label>
+                            <select id="claimType" required>
+                                <option value="">Select Claim Type</option>
+                                <option value="replacement">Replacement</option>
+                                <option value="refund">Refund</option>
+                                <option value="repair">Repair</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Issue Description</label>
+                            <textarea id="claimDescription" placeholder="Please describe the issue in detail..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Supporting Documents</label>
+                            <div class="file-upload-container">
+                                <input type="file" id="claimImages" multiple accept="image/*">
+                                <label for="claimImages" class="file-upload-label">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>Upload Photos/Documents</span>
+                                    <small>Max 5 files, 5MB each</small>
+                                </label>
+                            </div>
+                            <div id="fileList" class="file-list"></div>
+                        </div>
+                        <button type="submit" class="submit-claim-btn">
+                            <i class="fas fa-paper-plane"></i> Submit Claim
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Claim Status Tracking -->
+            <div class="claim-status-section">
+                <h2>Track Claim Status</h2>
+                <form id="claimTracker" class="claim-tracker-form">
+                    <div class="form-group">
+                        <input type="text" id="claimId" placeholder="Enter Claim ID">
+                        <button type="submit">Track Claim</button>
+                    </div>
+                </form>
+                <div id="claimStatusDisplay"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="warranty-faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3><i class="fas fa-question-circle"></i> How do I find my Product ID?</h3>
+                    <p>Your Product ID can be found on the device label or your purchase receipt. It starts with 'DHRUVA' followed by numbers.</p>
+                </div>
+                <div class="faq-item">
+                    <h3><i class="fas fa-question-circle"></i> What's covered under warranty?</h3>
+                    <p>Our warranty covers manufacturing defects, hardware malfunctions, and software issues. Normal wear and tear is not covered.</p>
+                </div>
+                <div class="faq-item">
+                    <h3><i class="fas fa-question-circle"></i> How long does a claim take?</h3>
+                    <p>Most claims are processed within 3-5 business days. Complex cases might take up to 10 business days.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>DhruvaCore</h3>
+                    <p>Innovating for a safer tomorrow</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Need Help?</h4>
+                    <p><i class="fas fa-phone"></i> +1 (800) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> support@dhruvacore.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DhruvaCore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="warranty.js"></script>
+</body>
+</html>

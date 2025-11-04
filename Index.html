@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DhruvaCore - Human Presence Detection System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chat-styles.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS Library for scroll animations -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FF99AC, #FF6B6B);
+            position: relative;
+            overflow: hidden;
+            margin-top: -80px; /* To offset the navbar height */
+            padding-top: 120px; /* Increased padding to push content lower */
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            padding: 30px 20px 0;
+            margin-top: 40px; /* Reduced margin for better spacing */
+        }
+
+        .hero-text {
+            margin-bottom: 50px;
+            padding-top: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .developed-by {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, rgba(169, 50, 93, 0.9), rgba(199, 80, 123, 0.9));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(169, 50, 93, 0.2);
+            border: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(169, 50, 93, 0.3);
+            background: linear-gradient(135deg, rgba(199, 80, 123, 0.9), rgba(169, 50, 93, 0.9));
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .company-intro h2 {
+                font-size: 1.5rem;
+            }
+
+            .intro-text {
+                font-size: 1rem;
+            }
+
+            .hero-description {
+                font-size: 1.2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .stat-item {
+                min-width: unset;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="WhatsApp Image 2025-10-27 at 3.06.07 PM.jpeg" alt="DhruvaCore Logo" class="logo-img">
+                <span class="logo-text">DhruvaCore</span>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#services">Warranty & Service</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#support">Support</a></li>
+                <li><a href="#contact">Order Now</a></li>
+                <li><button class="login-btn" id="loginBtn">Login</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Human Presence Detection System</h1>
+                <div class="developed-by">Project Developed by DhruvaCore</div>
+                <p>Advanced technology for smart space monitoring and security</p>
+                <a href="#features" class="cta-button">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Our Project</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>DhruvaCore's Human Presence Detection System is an innovative hardware prototype designed to revolutionize space monitoring and security. Our system uses cutting-edge technology to detect and track human presence in various environments.</p>
+                </div>
+                <div class="about-image">
+                    <img src="WhatsApp Image 2025-10-27 at 3.25.26 PM.jpeg" alt="Project Overview">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Key Features</h2>
+                <p class="section-description">Discover what makes our detection system stand out</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-broadcast-tower"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Real-time Detection</h3>
+                        <p>Instant detection and monitoring of human presence</p>
+                    </div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>High Accuracy</h3>
+                        <p>Precise detection with minimal false positives</p>
+                    </div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Energy Efficient</h3>
+                        <p>Low power consumption for sustainable operation</p>
+                    </div>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Easy Integration</h3>
+                        <p>Seamless integration with existing systems</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Team</h2>
+                <p class="section-description">Meet the minds behind DhruvaCore</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-member" data-aos="fade-up">
+                    <div class="member-image">
+                        <img src="WhatsApp Image 2025-10-27 at 5.04.31 PM.jpeg" alt="Sritha Sanjana Vanapalli">
+                    </div>
+                    <h3>Sritha Sanjana Vanapalli</h3>
+                    <p>Lead Systems and ML</p>
+                    <div class="member-social">
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="team-member" data-aos="fade-up" data-aos-delay="100">
+                    <div class="member-image">
+                        <img src="WhatsApp Image 2025-10-27 at 4.58.30 PM.jpeg" alt="Jayashree Uliveni">
+                    </div>
+                    <h3>Jayashree Uliveni</h3>
+                    <p>Hardware Design</p>
+                    <div class="member-social">
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learn More Section -->
+    <section id="learn-more" class="learn-more">
+        <div class="container">
+            <div class="section-header">
+                <h2>Learn More</h2>
+                <p class="section-description">Discover the technical excellence behind our detection system</p>
+            </div>
+            <div class="learn-more-grid">
+                <div class="learn-more-card" data-aos="fade-right">
+                    <div class="card-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3>Technology</h3>
+                    <p>Our system utilizes advanced sensors and AI algorithms to provide accurate human presence detection in any environment.</p>
+                    <ul class="tech-specs">
+                        <li><i class="fas fa-check"></i> Advanced motion detection</li>
+                        <li><i class="fas fa-check"></i> Machine learning algorithms</li>
+                        <li><i class="fas fa-check"></i> Real-time processing</li>
+                    </ul>
+                </div>
+                <div class="learn-more-card" data-aos="fade-up">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Performance</h3>
+                    <p>Experience industry-leading accuracy and reliability with our detection system.</p>
+                    <ul class="tech-specs">
+                        <li><i class="fas fa-check"></i> 99.9% detection accuracy</li>
+                        <li><i class="fas fa-check"></i> Low latency response</li>
+                        <li><i class="fas fa-check"></i> 24/7 operational capability</li>
+                    </ul>
+                </div>
+                <div class="learn-more-card" data-aos="fade-left">
+                    <div class="card-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Applications</h3>
+                    <p>Versatile implementation across various sectors and use cases.</p>
+                    <ul class="tech-specs">
+                        <li><i class="fas fa-check"></i> Smart home automation</li>
+                        <li><i class="fas fa-check"></i> Security systems</li>
+                        <li><i class="fas fa-check"></i> Energy management</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="learn-more-cta" data-aos="fade-up">
+                <h3>Ready to implement our solution?</h3>
+                <p>Get in touch with our team for detailed specifications and implementation guidance.</p>
+                <a href="#contact" class="cta-button">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service, Warranty & Installation Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Service, Warranty & Installation</h2>
+                <p class="section-description">Comprehensive support for your Human Presence Detection System</p>
+            </div>
+            <div class="services-grid">
+                <!-- Service Plans -->
+                <div class="service-card" data-aos="fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                    <h3>Service Plans</h3>
+                    <div class="service-content">
+                        <h4>Standard Service Package</h4>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Quarterly maintenance checks</li>
+                            <li><i class="fas fa-check"></i> 24/7 technical support</li>
+                            <li><i class="fas fa-check"></i> Free firmware updates</li>
+                            <li><i class="fas fa-check"></i> System optimization</li>
+                        </ul>
+                        <h4>Premium Service (Optional)</h4>
+                        <ul class="service-features">
+                            <li><i class="fas fa-star"></i> Monthly preventive maintenance</li>
+                            <li><i class="fas fa-star"></i> Priority response time</li>
+                            <li><i class="fas fa-star"></i> Advanced system analytics</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Warranty Coverage -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Warranty Coverage</h3>
+                    <div class="service-content">
+                        <div class="warranty-item">
+                            <h4>2-Year Standard Warranty</h4>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> Hardware defects coverage</li>
+                                <li><i class="fas fa-check"></i> Free replacement parts</li>
+                                <li><i class="fas fa-check"></i> Software support</li>
+                                <li><i class="fas fa-check"></i> Manufacturing defects</li>
+                            </ul>
+                        </div>
+                        <div class="warranty-note">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Extended warranty options available for up to 5 years</p>
+                        </div>
+                        <div class="warranty-cta">
+                            <a href="warranty.html" class="cta-button">Check Warranty Status & Claims</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Installation Services -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Professional Installation</h3>
+                    <div class="service-content">
+                        <h4>Installation Package Includes:</h4>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Site assessment and planning</li>
+                            <li><i class="fas fa-check"></i> Professional mounting and setup</li>
+                            <li><i class="fas fa-check"></i> System calibration and testing</li>
+                            <li><i class="fas fa-check"></i> User training session</li>
+                            <li><i class="fas fa-check"></i> Integration with existing systems</li>
+                        </ul>
+                        <div class="installation-note">
+                            <i class="fas fa-clock"></i>
+                            <p>Typical installation time: 2-4 hours</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <div class="section-header">
+                <h2>Customer Reviews</h2>
+                <p class="section-description">Share your experience with our system</p>
+            </div>
+            <div class="reviews-container">
+                <!-- Review Form -->
+                <div class="review-form-container" data-aos="fade-up">
+                    <h3>Submit Your Review</h3>
+                    <form id="reviewForm" class="review-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <div class="rating">
+                                <span>Your Rating:</span>
+                                <div class="stars">
+                                    <i class="far fa-star" data-rating="1"></i>
+                                    <i class="far fa-star" data-rating="2"></i>
+                                    <i class="far fa-star" data-rating="3"></i>
+                                    <i class="far fa-star" data-rating="4"></i>
+                                    <i class="far fa-star" data-rating="5"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Review Title" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Share your experience..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <input type="file" accept="image/*" id="reviewImage">
+                            <label for="reviewImage" class="file-label">
+                                <i class="fas fa-camera"></i> Add Photos (optional)
+                            </label>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Review</button>
+                    </form>
+                </div>
+
+                <!-- Display Reviews -->
+                <div class="reviews-display" data-aos="fade-up">
+                    <h3>Recent Reviews</h3>
+                    <div class="reviews-grid" id="reviewsGrid">
+                        <!-- Reviews will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support" class="support">
+        <div class="container">
+            <div class="section-header">
+                <h2>Customer Support</h2>
+                <p class="section-description">We're here to help you resolve any issues</p>
+            </div>
+            <div class="support-container">
+                <div class="complaint-form-container" data-aos="fade-up">
+                    <h3>Submit a Complaint</h3>
+                    <form id="complaintForm" class="complaint-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="">Select Issue Type</option>
+                                <option value="technical">Technical Issue</option>
+                                <option value="performance">Performance Issue</option>
+                                <option value="hardware">Hardware Problem</option>
+                                <option value="software">Software Problem</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Complaint ID/Order Number (if applicable)">
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Describe your issue in detail..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <input type="file" multiple id="complaintFiles">
+                            <label for="complaintFiles" class="file-label">
+                                <i class="fas fa-paperclip"></i> Attach Files (optional)
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" required>
+                                <span class="checkmark"></span>
+                                I confirm that the information provided is accurate
+                            </label>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Complaint</button>
+                    </form>
+                </div>
+
+                <!-- Support Information -->
+                <div class="support-info" data-aos="fade-up">
+                    <h3>Additional Support</h3>
+                    <div class="support-cards">
+                        <div class="support-card">
+                            <i class="fas fa-phone-alt"></i>
+                            <h4>24/7 Helpline</h4>
+                            <p>+1 (800) 123-4567</p>
+                        </div>
+                        <div class="support-card">
+                            <i class="fas fa-envelope"></i>
+                            <h4>Email Support</h4>
+                            <p>support@dhruvacore.com</p>
+                        </div>
+                        <div class="support-card">
+                            <i class="fas fa-comments"></i>
+                            <h4>Live Chat</h4>
+                            <p>Available 24/7</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/Order Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Order Now</h2>
+                <p class="section-description">Place your order for the Human Presence Detection System</p>
+            </div>
+            <div class="contact-form">
+                <form id="orderForm">
+                    <div class="form-sections">
+                        <!-- Product Selection Section -->
+                        <div class="form-section">
+                            <h3>Product Selection</h3>
+                            <div class="form-group">
+                                <label>Model Type</label>
+                                <select name="modelType" required>
+                                    <option value="basic">Basic Model - $299</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Quantity</label>
+                                <div class="quantity-input">
+                                    <button type="button" onclick="decrementQuantity()">-</button>
+                                    <input type="number" value="1" min="1" max="10" required>
+                                    <button type="button" onclick="incrementQuantity()">+</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Additional Features</label>
+                                <div class="checkbox-container">
+                                    <input type="checkbox" id="feature1"> 
+                                    <label for="feature1">Extended Range Sensor (+$49)</label>
+                                </div>
+                                <div class="checkbox-container">
+                                    <input type="checkbox" id="feature2">
+                                    <label for="feature2">Mobile App Integration (+$29)</label>
+                                </div>
+                                <div class="checkbox-container">
+                                    <input type="checkbox" id="feature3">
+                                    <label for="feature3">Cloud Storage (1 year) (+$99)</label>
+                                </div>
+                            </div>
+                            <div class="price-display">
+                                <div class="price-row">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">$299</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Additional Features:</span>
+                                    <span id="features-cost">$0</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Shipping:</span>
+                                    <span id="shipping">$25</span>
+                                </div>
+                                <div class="price-row total">
+                                    <span>Total:</span>
+                                    <span id="total">$324</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Customer Information Section -->
+                        <div class="form-section">
+                            <h3>Shipping Information</h3>
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" name="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Street Address</label>
+                                <input type="text" name="street" required>
+                            </div>
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" name="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label>State/Province</label>
+                                <input type="text" name="state" required>
+                            </div>
+                            <div class="form-group">
+                                <label>ZIP/Postal Code</label>
+                                <input type="text" name="zip" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Country</label>
+                                <select required>
+                                    <option value="">Select Country</option>
+                                    <option value="US">United States</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="IN">India</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-button">Place Order</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation Preference Modal -->
+    <div id="installationPreferenceModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Installation Preference</h2>
+            <p>How would you like to proceed with the installation?</p>
+            <div class="installation-options">
+                <button class="cta-button self-install-btn">
+                    <i class="fas fa-tools"></i> Self Installation
+                    <small>Access detailed installation manual</small>
+                </button>
+                <button class="cta-button professional-install-btn">
+                    <i class="fas fa-user-tie"></i> Professional Installation
+                    <small>Book an expert technician</small>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>DhruvaCore</h3>
+                    <p>Innovating for a safer tomorrow</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link instagram">
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="#" class="social-link linkedin">
+                            <i class="fab fa-linkedin-in"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="#" class="social-link twitter">
+                            <i class="fab fa-twitter"></i>
+                            <span>Twitter</span>
+                        </a>
+                        <a href="#" class="social-link github">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://wa.me/+918074976243?text=Hello" target="_blank" class="social-link whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DhruvaCore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="login-container">
+                <h2>Welcome</h2>
+                <div class="login-tabs">
+                    <button class="tab-btn active" data-tab="login">Login</button>
+                    <button class="tab-btn" data-tab="register">Register</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="loginForm" class="tab-content active">
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    <div class="form-group remember-forgot">
+                        <label>
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="submit-btn">Login</button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="tab-content">
+                    <div class="form-group">
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" placeholder="Confirm Password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Register</button>
+                </form>
+
+                <!-- Guest Mode -->
+                <div class="guest-mode">
+                    <p>Or continue as</p>
+                    <button id="guestBtn" class="guest-btn">Guest</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-button" id="chatButton">
+            <i class="fas fa-comments"></i>
+            <span class="chat-label">Chat with us</span>
+        </div>
+        
+        <div class="chat-container" id="chatContainer">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <i class="fas fa-headset"></i>
+                    <span>DhruvaCore Support</span>
+                </div>
+                <div class="chat-actions">
+                    <button class="minimize-btn" id="minimizeChat">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button class="close-btn" id="closeChat">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="chat-status" id="chatStatus">
+                <div class="status-indicator"></div>
+                <span class="status-text">Checking availability...</span>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages will be added here -->
+                <div class="message bot-message">
+                    <div class="message-content">
+                        Hello! How can we help you today?
+                    </div>
+                    <div class="message-time">Just now</div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <div class="chat-offline-message" id="chatOfflineMessage">
+                    Connecting to chat...
+                </div>
+                <form id="chatForm" class="chat-form">
+                    <input type="text" id="chatInput" placeholder="Type your message..." disabled>
+                    <button type="submit" id="sendMessage">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            offset: 100,
+            once: true
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

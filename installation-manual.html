@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installation Manual - DhruvaCore</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        .installation-manual {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #ffcfe3, #ffc0d9, #ffcfe3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(169, 50, 93, 0.9), rgba(199, 80, 123, 0.9));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(169, 50, 93, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .section-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.6;
+        }
+
+        .section-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: white;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .section-header .section-description {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2em;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .manual-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .safety-notice {
+            background: linear-gradient(135deg, rgba(169, 50, 93, 0.1), rgba(199, 80, 123, 0.1));
+            border-left: 4px solid rgba(169, 50, 93, 0.5);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(169, 50, 93, 0.1);
+        }
+
+        .safety-notice h2 {
+            color: rgba(169, 50, 93, 0.9);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .requirements {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .requirements ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .requirements li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            transition: transform 0.3s ease;
+        }
+
+        .requirements li:hover {
+            transform: translateX(5px);
+        }
+
+        .requirements i {
+            color: #009ffd;
+            font-size: 1.2em;
+        }
+
+            .trouble-item {
+                margin: 20px 0;
+                padding: 20px;
+                background: linear-gradient(135deg, rgba(255, 250, 253, 0.95), rgba(255, 246, 250, 0.95));
+                border-radius: 15px;
+                border-left: 4px solid rgba(169, 50, 93, 0.9);
+                box-shadow: 0 8px 32px rgba(169, 50, 93, 0.15);
+                border: 1px solid rgba(255, 182, 193, 0.2);
+                transition: all 0.3s ease;
+                backdrop-filter: blur(8px);
+            }
+
+            .trouble-item:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 12px 40px rgba(169, 50, 93, 0.25);
+                background: linear-gradient(135deg, rgba(255, 252, 254, 0.98), rgba(255, 248, 251, 0.98));
+            }        .trouble-item h4 {
+            color: rgba(169, 50, 93, 0.9);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(169, 50, 93, 0.2);
+        }
+
+        .trouble-item ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .trouble-item li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #2c3e50;
+        }
+
+        .trouble-item li::before {
+            content: '✓';
+            color: rgba(169, 50, 93, 0.9);
+            font-weight: bold;
+        }
+
+        .troubleshooting {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .trouble-item {
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(252, 231, 243, 0.9));
+            border-radius: 15px;
+            border-left: 4px solid rgba(169, 50, 93, 0.9);
+            box-shadow: 0 8px 32px rgba(169, 50, 93, 0.15);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .trouble-item h4 {
+            color: rgba(169, 50, 93, 0.9);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .support-contact {
+            background: linear-gradient(135deg, rgba(169, 50, 93, 0.9), rgba(199, 80, 123, 0.9));
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(169, 50, 93, 0.15);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+        }
+
+        .support-contact h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .support-contact ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .support-contact li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .support-contact a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .support-contact a:hover {
+            opacity: 0.8;
+        }
+
+        .copyright-footer {
+            background: #f8f9fa;
+            padding: 20px 0;
+            text-align: center;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            position: relative;
+            margin-top: 50px;
+        }
+
+        .copyright-footer p {
+            color: #666;
+            font-size: 0.9em;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .manual-content {
+                padding: 10px;
+            }
+
+            .requirements ul {
+                grid-template-columns: 1fr;
+            }
+
+            .support-contact ul {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="WhatsApp Image 2025-10-27 at 3.06.07 PM.jpeg" alt="DhruvaCore Logo" class="logo-img">
+                <span class="logo-text">DhruvaCore</span>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="Index.html"><i class="fas fa-home"></i> Back to Home</a></li>
+                <li><button class="login-btn" onclick="window.location.href='https://wa.me/918074976243?text=Hello'"><i class="fab fa-whatsapp"></i> Contact Support</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Installation Manual Section -->
+    <section class="installation-manual">
+        <div class="container">
+            <div class="section-header">
+                <h1>Installation Manual</h1>
+                <p class="section-description">Step-by-step guide to install your Human Presence Detection System</p>
+            </div>
+
+            <div class="manual-content">
+                <div class="safety-notice" data-aos="fade-up">
+                    <h2><i class="fas fa-exclamation-triangle"></i> Safety Notice</h2>
+                    <p>Please read all instructions carefully before beginning installation. If you're unsure about any step, consider professional installation.</p>
+                </div>
+
+                <div class="requirements troubleshooting" data-aos="fade-up">
+                    <h2><i class="fas fa-list-check"></i> Installation Requirements</h2>
+                    <ul>
+                        <li class="trouble-item" data-aos="fade-right" data-aos-delay="100"><i class="fas fa-box"></i> DhruvaCore Detection Unit</li>
+                        <li class="trouble-item" data-aos="fade-right" data-aos-delay="200"><i class="fas fa-plug"></i> Power Adapter (included)</li>
+                        <li class="trouble-item" data-aos="fade-right" data-aos-delay="300"><i class="fas fa-tools"></i> Phillips Head Screwdriver</li>
+                        <li class="trouble-item" data-aos="fade-right" data-aos-delay="400"><i class="fas fa-ruler"></i> Measuring Tape</li>
+                        <li class="trouble-item" data-aos="fade-right" data-aos-delay="500"><i class="fas fa-wifi"></i> Wi-Fi Network Access</li>
+                        <li class="trouble-item" data-aos="fade-right" data-aos-delay="600"><i class="fas fa-mobile-alt"></i> Mobile Device for Setup</li>
+                    </ul>
+                </div>
+
+                <div class="installation-steps troubleshooting" data-aos="fade-up">
+                    <h2><i class="fas fa-list-ol"></i> Installation Steps</h2>
+                    
+                    <div class="trouble-item" data-aos="fade-up">
+                        <h4><i class="fas fa-box-open"></i> Step 1: Unboxing and Verification</h4>
+                        <ul>
+                            <li>Carefully unbox all components</li>
+                            <li>Verify all parts using the provided checklist</li>
+                            <li>Inspect for any shipping damage</li>
+                            <li>Keep packaging for warranty purposes</li>
+                        </ul>
+                    </div>
+
+                    <div class="trouble-item" data-aos="fade-up">
+                        <h4><i class="fas fa-map-marker-alt"></i> Step 2: Location Selection</h4>
+                        <ul>
+                            <li>Mount unit 7-8 feet above floor level</li>
+                            <li>Ensure clear line of sight to monitored area</li>
+                            <li>Avoid direct sunlight and heat sources</li>
+                            <li>Check Wi-Fi signal strength at location</li>
+                            <li>Mark the optimal position with a pencil</li>
+                        </ul>
+                    </div>
+
+                    <div class="trouble-item" data-aos="fade-up">
+                        <h4><i class="fas fa-screwdriver"></i> Step 3: Mounting</h4>
+                        <ul>
+                            <li>Use provided template to mark mounting points</li>
+                            <li>Drill pilot holes if necessary</li>
+                            <li>Insert wall anchors if needed</li>
+                            <li>Secure mounting bracket firmly</li>
+                            <li>Attach main unit to bracket carefully</li>
+                        </ul>
+                    </div>
+
+                    <div class="trouble-item" data-aos="fade-up">
+                        <h4><i class="fas fa-plug"></i> Step 4: Power Connection</h4>
+                        <ul>
+                            <li>Identify nearest power outlet</li>
+                            <li>Plan cable routing path</li>
+                            <li>Use included cable clips for neat installation</li>
+                            <li>Connect power adapter securely</li>
+                            <li>Verify power LED shows solid green</li>
+                        </ul>
+                    </div>
+
+                    <div class="trouble-item" data-aos="fade-up">
+                        <h4><i class="fas fa-mobile-alt"></i> Step 5: Device Setup</h4>
+                        <ul>
+                            <li>Download DhruvaCore mobile app</li>
+                            <li>Create account or sign in</li>
+                            <li>Follow in-app setup wizard</li>
+                            <li>Connect device to your Wi-Fi network</li>
+                            <li>Complete device registration</li>
+                        </ul>
+                    </div>
+
+                    <div class="trouble-item" data-aos="fade-up">
+                        <h4><i class="fas fa-check-circle"></i> Step 6: Testing</h4>
+                        <ul>
+                            <li>Perform walk test in detection area</li>
+                            <li>Verify mobile app notifications</li>
+                            <li>Test motion detection sensitivity</li>
+                            <li>Check all sensor functions</li>
+                            <li>Confirm real-time monitoring</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="troubleshooting" data-aos="fade-up">
+                    <h2><i class="fas fa-tools"></i> Troubleshooting Guide</h2>
+                    <div class="trouble-item" data-aos="fade-right">
+                        <h4><i class="fas fa-power-off"></i> Device Not Powering On</h4>
+                        <ul>
+                            <li>Verify power outlet is functioning</li>
+                            <li>Check power adapter connection</li>
+                            <li>Inspect cable for damage</li>
+                            <li>Try a different power outlet</li>
+                        </ul>
+                    </div>
+                    <div class="trouble-item" data-aos="fade-right">
+                        <h4><i class="fas fa-wifi"></i> Wi-Fi Connection Issues</h4>
+                        <ul>
+                            <li>Confirm Wi-Fi password is correct</li>
+                            <li>Check signal strength at device location</li>
+                            <li>Restart your Wi-Fi router</li>
+                            <li>Move device closer to router if needed</li>
+                        </ul>
+                    </div>
+                    <div class="trouble-item" data-aos="fade-right">
+                        <h4><i class="fas fa-user-shield"></i> Detection Problems</h4>
+                        <ul>
+                            <li>Clean sensor lens with soft cloth</li>
+                            <li>Verify correct mounting height</li>
+                            <li>Adjust sensitivity in app settings</li>
+                            <li>Check for obstacles in detection zone</li>
+                        </ul>
+                    </div>
+                    <div class="trouble-item" data-aos="fade-right">
+                        <h4><i class="fas fa-mobile-alt"></i> App Connection Issues</h4>
+                        <ul>
+                            <li>Update to latest app version</li>
+                            <li>Clear app cache and data</li>
+                            <li>Sign out and sign back in</li>
+                            <li>Reinstall app if necessary</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="support-contact" data-aos="fade-up">
+                    <h2><i class="fas fa-headset"></i> Need Installation Support?</h2>
+                    <p>Our expert support team is available 24/7 to assist you:</p>
+                    <ul>
+                        <li data-aos="fade-up" data-aos-delay="100">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>Toll-free: +1 (800) 123-4567</span>
+                        </li>
+                        <li data-aos="fade-up" data-aos-delay="200">
+                            <i class="fas fa-envelope"></i>
+                            <span>Email: support@dhruvacore.com</span>
+                        </li>
+                        <li data-aos="fade-up" data-aos-delay="300">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>Live Chat: Available 24/7</span>
+                        </li>
+                        <li data-aos="fade-up" data-aos-delay="400">
+                            <i class="fas fa-video"></i>
+                            <a href="#">Watch Installation Video Guide</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Copyright Footer -->
+    <div class="copyright-footer">
+        <div class="container">
+            <p>&copy; 2025 DhruvaCore. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            offset: 100,
+            once: true
+        });
+
+        // Navigation Toggle
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Get the order ID from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('orderId');
+
+        if (orderId) {
+            console.log('Order ID:', orderId);
+        }
+    </script>
+</body>
+</html>
